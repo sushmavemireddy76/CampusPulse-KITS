@@ -172,6 +172,16 @@ footer {
         flex-direction: column;
         gap: 20px;
     }
+    .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px 20px;
+}
+
+.nav-links a {
+    margin-left: 0;
+}
 }
 
 @media (max-width: 480px) {
