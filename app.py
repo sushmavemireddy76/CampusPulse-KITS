@@ -5,6 +5,9 @@ import uuid
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
+@app.route("/healthz")
+def health_check():
+    return "OK", 200
 app.secret_key = os.environ.get("SECRET_KEY")
 def get_db_connection():
     database_url = os.environ.get("DATABASE_URL")
