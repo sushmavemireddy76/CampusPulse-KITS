@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusPulse – KITS Edition</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .admin-login-btn {
+            background: #55e6d0;
+            color: #07152f !important;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .admin-login-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="brand">Campus<span>Pulse</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#services">Services</a>
+        <a href="/updates">Updates</a>
+        <a href="/admin_login" class="admin-login-btn">Admin Login</a>
+    </div>
+</nav>
+
+<section class="welcome">
+    <p class="tag">KITS ENGINEERING COLLEGE FOR WOMEN</p>
+
+    <h1>Welcome to CampusPulse</h1>
+
+    <p class="subtitle">
+        A Smarter Campus. A Better Experience.
+    </p>
+
+    <a href="/report" class="report-btn">Report an Issue</a>
+    <a href="/track" class="report-btn" style="margin-left:12px; background:#102747; color:white !important;">
+    Track Complaint
+</a>
+</section>
+
+<section class="stats">
+
+    <a href="/complaints/all" class="card stat-link">
+        <h2>{{ total }}</h2>
+        <p>Total Complaints</p>
+    </a>
+
+    <a href="/complaints/pending" class="card stat-link">
+        <h2>{{ pending }}</h2>
+        <p>Pending</p>
+    </a>
+
+    <a href="/complaints/in_progress" class="card stat-link">
+        <h2>{{ in_progress }}</h2>
+        <p>In Progress</p>
+    </a>
+
+    <a href="/complaints/resolved" class="card stat-link">
+        <h2>{{ resolved }}</h2>
+        <p>Resolved</p>
+    </a>
+
+</section>
+
+<section id="services" class="services">
+    <h2>Campus Services</h2>
+
+    <div class="service-container">
+
+        <a href="/services/classroom" class="service-card">Classroom Maintenance</a>
+
+        <a href="/services/water" class="service-card">Drinking Water</a>
+
+        <a href="/services/laboratory" class="service-card">Laboratory Issues</a>
+
+        <a href="/services/hostel" class="service-card">Hostel & Mess</a>
+
+        <a href="/services/wifi" class="service-card">Wi-Fi Issues</a>
+
+        <a href="/services/library" class="service-card">Library & Furniture</a>
+
+    </div>
+</section>
+
+<footer id="updates">
+    CampusPulse | KITS Engineering College for Women
+</footer>
+
+</body> 
+</html>

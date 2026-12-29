@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusPulse | Admin Setup</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #07152f, #123b65, #087e8b);
+        }
+
+        .setup-box {
+            width: 360px;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #102747;
+        }
+
+        p {
+            color: #667788;
+            margin: 12px 0 22px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ccd5df;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            background: #087e8b;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .error {
+            color: #d62828;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="setup-box">
+
+        <h1>CampusPulse</h1>
+        <p>Create Administrator Account</p>
+
+        <form method="POST" action="/admin_setup">
+
+            <input type="text"
+                   name="username"
+                   placeholder="Create Username"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Create Password"
+                   minlength="8"
+                   required>
+
+            <input type="password"
+                   name="confirm_password"
+                   placeholder="Confirm Password"
+                   minlength="8"
+                   required>
+
+            <button type="submit">Create Admin Account</button>
+
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Submitted | CampusPulse</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #102747, #176b80);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .success-card {
+            background: white;
+            max-width: 520px;
+            width: 100%;
+            padding: 50px 35px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .success-icon {
+            width: 85px;
+            height: 85px;
+            background: #d9f8f1;
+            color: #087e8b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 45px;
+            margin: 0 auto 25px;
+        }
+
+        h1 {
+            color: #102747;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #087e8b;
+            color: white;
+        }
+
+        .secondary {
+            border: 1px solid #087e8b;
+            color: #087e8b;
+        }
+
+        .brand {
+            margin-bottom: 25px;
+            color: #102747;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #087e8b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="success-card">
+
+        <div class="brand">
+            Campus<span>Pulse</span>
+        </div>
+
+        <div class="success-icon">✓</div>
+
+        <h1>Complaint Submitted!</h1>
+        <div style="background:#e6f7f5; padding:15px; border-radius:10px; margin:20px 0;">
+    <p style="color:#102747; font-weight:bold;">
+        Your Complaint ID
+    </p>
+
+    <h2 style="color:#087e8b;">
+        #{{ complaint_id }}
+    </h2>
+
+    <p>Please save this ID to track your complaint.</p>
+</div>
+
+        <p>
+            Your complaint has been successfully submitted.
+            Thank you for helping us improve our campus.
+        </p>
+
+        <div class="buttons">
+            <a href="/home" class="btn primary">
+                Back to Dashboard
+            </a>
+
+            <a href="/report" class="btn secondary">
+                Report Another Issue
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

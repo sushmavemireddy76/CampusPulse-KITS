@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ service }} | CampusPulse</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #102747, #176b80);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .service-box {
+            background: white;
+            max-width: 550px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #102747;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .report-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #087e8b;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            color: #087e8b;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="service-box">
+
+        <h1>{{ service }}</h1>
+
+        <p>
+            Use this section to report any problems related to
+            {{ service }} on campus.
+        </p>
+
+        <a href="/report?category={{ service }}" class="report-btn">
+    Report an Issue
+</a>
+
+        <a href="/home" class="back-btn">Back to Home</a>
+
+    </div>
+
+</body>
+</html>

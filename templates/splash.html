@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Campus Pulse__kITS Edition</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #07152f, #123b65, #087e8b);
+            color: white;
+            overflow: hidden;
+        }
+
+        .splash {
+            text-align: center;
+            animation: appear 1.5s ease forwards;
+        }
+
+        .logo {
+            font-size: 65px;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        .logo span {
+            color: #55e6d0;
+        }
+
+        .line {
+            width: 100px;
+            height: 4px;
+            background: #55e6d0;
+            margin: 22px auto;
+            border-radius: 10px;
+            animation: expand 1.5s ease;
+        }
+
+        .college {
+            font-size: 19px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .tagline {
+            font-size: 15px;
+            color: #cbdce9;
+            letter-spacing: 2px;
+        }
+
+        .loading {
+            width: 160px;
+            height: 4px;
+            background: #ffffff30;
+            margin: 35px auto;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .loading::after {
+            content: "";
+            display: block;
+            width: 40%;
+            height: 100%;
+            background: #55e6d0;
+            animation: load 3s linear forwards;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes expand {
+            from { width: 0; }
+            to { width: 100px; }
+        }
+
+        @keyframes load {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="splash">
+
+        <div class="logo">Kits<span>Edition</span></div>
+
+        <div class="line"></div>
+
+        <div class="college">
+            KITS ENGINEERING COLLEGE FOR WOMEN
+        </div>
+
+        <div class="tagline">
+            A Smarter Campus. A Better Experience.
+        </div>
+
+        <div class="loading"></div>
+
+    </div>
+
+    <script>
+        setTimeout(function() {
+            window.location.href = "/home";
+        }, 3000);
+    </script>
+
+</body>
+</html>

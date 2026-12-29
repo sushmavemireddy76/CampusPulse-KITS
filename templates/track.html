@@ -1,0 +1,150 @@
+\<!DOCTYPE html>
+
+\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>Track Complaint | CampusPulse\</title>
+
+```
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(135deg, #102747, #176b80);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .track-card {
+        background: white;
+        width: 100%;
+        max-width: 500px;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        color: #102747;
+        text-align: center;
+        margin-bottom: 12px;
+    }
+
+    p {
+        color: #64748b;
+        text-align: center;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        margin-bottom: 18px;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        background: #087e8b;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #066570;
+    }
+
+    .error {
+        color: #dc2626;
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .back {
+        display: block;
+        text-align: center;
+        margin-top: 22px;
+        color: #087e8b;
+        text-decoration: none;
+    }
+</style>
+```
+
+\</head>
+
+\<body>
+
+```
+<div class="track-card">
+
+    <h1>Track Your Complaint</h1>
+
+    <p>
+        Enter your Complaint ID to check the latest status
+        of your submitted complaint.
+    </p>
+
+    <form action="/track" method="POST">
+
+        <input
+            type="number"
+            name="complaint_id"
+            placeholder="Enter Complaint ID"
+            min="1"
+            required
+        >
+<input
+    type="text"
+    name="student_id"
+    placeholder="Enter Your KITS Student ID"
+    required
+>
+        <button type="submit">Track Complaint</button>
+
+    </form>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+    {% if complaint %}
+
+<div style="margin-top:25px; padding:20px; background:#e6f7f5; border-radius:12px;">
+
+    <h2 style="color:#102747; text-align:center;">
+        Complaint Details
+    </h2>
+
+    <p>Complaint ID: #{{ complaint[0] }}</p>
+
+    <p>Category: {{ complaint[1] }}</p>
+
+    <p>Description: {{ complaint[2] }}</p>
+
+    <h3 style="color:#087e8b; text-align:center;">
+        Status: {{ complaint[3] }}
+    </h3>
+
+</div>
+
+{% endif %}
+
+    <a href="/home" class="back">Back to Home</a>
+
+</div>
+```
+
+\</body>
+\</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report an Issue | CampusPulse</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand">Campus<span>Pulse</span></div>
+        <div class="nav-links">
+            <a href="/home">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="services">
+
+        <h2>Report a Campus Issue</h2>
+
+        <p>Help us make KITS campus better.</p>
+        <form method="POST" action="/report" enctype="multipart/form-data">
+
+            <label>Student Name</label>
+            <input type="text" name="student_name" placeholder="Enter your name" required>
+
+            <label>Student ID</label>
+            <input
+    type="text"
+    name="student_id"
+    placeholder="Example: 24QU1A05I8"
+    minlength="10"
+    maxlength="10"
+    pattern="[0-9]{2}QU[A-Za-z0-9]{6}"
+    title="Enter a valid 10-character KITS Student ID"
+    style="text-transform: uppercase;"
+    required
+>
+
+            <label>Issue Category</label>
+            <select name="category" required>
+
+    <option value="">Select Category</option>
+
+    <option value="Classroom Maintenance"
+        {% if selected_category == "Classroom Maintenance" %}selected{% endif %}>
+        Classroom Maintenance
+    </option>
+
+    <option value="Drinking Water"
+        {% if selected_category == "Drinking Water" %}selected{% endif %}>
+        Drinking Water
+    </option>
+
+    <option value="Laboratory Issues"
+        {% if selected_category == "Laboratory Issues" %}selected{% endif %}>
+        Laboratory Issues
+    </option>
+
+    <option value="Hostel & Mess"
+        {% if selected_category == "Hostel & Mess" %}selected{% endif %}>
+        Hostel & Mess
+    </option>
+
+    <option value="Wi-Fi Issues"
+        {% if selected_category == "Wi-Fi Issues" %}selected{% endif %}>
+        Wi-Fi Issues
+    </option>
+
+    <option value="Other"
+        {% if selected_category == "Other" %}selected{% endif %}>
+        Other
+    </option>
+
+</select>
+
+            <label>Issue Description</label>
+            <textarea name="description" rows="5" placeholder="Describe your issue..." required></textarea>
+            <label>Upload Issue Photo</label>
+
+<input
+    type="file"
+    name="issue_photo"
+    accept="image/png, image/jpeg, image/webp"
+>
+
+            <button type="submit" class="report-btn">
+                Submit Complaint
+            </button>
+
+        </form>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,301 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f6fc;
+    color: #172554;
+}
+
+/* Navigation */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #102747;
+    color: white;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.brand span {
+    color: #50d9c5;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: #50d9c5;
+}
+
+/* Welcome Section */
+
+.welcome {
+    text-align: center;
+    padding: 85px 20px;
+    background: linear-gradient(rgba(16,39,71,0.75), rgba(23,107,128,0.75)), url("/static/kits-campus.webp") center/cover no-repeat;
+    color: white;
+}
+
+.tag {
+    color: #50d9c5;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.welcome h1 {
+    font-size: 43px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #d6e7f0;
+    font-size: 18px;
+}
+
+.report-btn {
+    margin-top: 30px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 8px;
+    background: #50d9c5;
+    color: #102747;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    display: inline-block;
+text-decoration: none;
+}
+
+.report-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    padding: 45px 8%;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    border-bottom: 4px solid #50d9c5;
+}
+
+.card h2 {
+    color: #087e8b;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #64748b;
+}
+
+/* Services */
+
+.services {
+    padding: 35px 8% 65px;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: white;
+    padding: 30px 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    color: #087e8b;
+}
+
+/* Footer */
+
+footer {
+    background: #102747;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+    .stats,
+    .service-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .welcome h1 {
+        font-size: 30px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats,
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* Complaint Form */
+
+.services form {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    text-align: left;
+}
+
+.services form label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: 600;
+    color: #102747;
+}
+
+.services form input,
+.services form select,
+.services form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5deea;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+}
+
+.services form input:focus,
+.services form select:focus,
+.services form textarea:focus {
+    border-color: #087e8b;
+}
+
+.services form textarea {
+    resize: vertical;
+}
+
+.services form .report-btn {
+    width: 100%;
+}
+/* Professional Admin Table */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    background: white;
+    text-align: left;
+}
+
+thead {
+    background: #102747;
+    color: white;
+}
+
+th {
+    padding: 17px 15px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid #dce4ed;
+}
+
+td {
+    padding: 15px;
+    font-size: 14px;
+    color: #334155;
+    border: 1px solid #dce4ed;
+    vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+    background: #f1f6fa;
+}
+
+tbody tr:hover {
+    background: #e4f5f3;
+}
+
+td:nth-child(5) {
+    min-width: 250px;
+    max-width: 350px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.table-container::-webkit-scrollbar {
+    height: 9px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #087e8b;
+    border-radius: 10px;
+}
+.stat-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+.service-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    cursor: pointer;
+}
