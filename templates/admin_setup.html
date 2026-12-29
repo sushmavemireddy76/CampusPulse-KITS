@@ -1,102 +1,109 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CampusPulse | Admin Setup</title>
+\<!DOCTYPE html>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>CampusPulse | Admin Setup\</title>
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #07152f, #123b65, #087e8b);
-        }
+```
+<style>
+    * {
+        box-sizing: border-box;
+    }
 
-        .setup-box {
-            width: 360px;
-            padding: 35px;
-            background: white;
-            border-radius: 15px;
-            text-align: center;
-        }
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #07152f, #123b65, #087e8b);
+    }
 
-        h1 {
-            color: #102747;
-        }
+    .setup-box {
+        width: 360px;
+        padding: 35px;
+        background: white;
+        border-radius: 15px;
+        text-align: center;
+    }
 
-        p {
-            color: #667788;
-            margin: 12px 0 22px;
-        }
+    h1 {
+        color: #102747;
+    }
 
-        input {
-            width: 100%;
-            padding: 13px;
-            margin: 10px 0;
-            border: 1px solid #ccd5df;
-            border-radius: 7px;
-        }
+    p {
+        color: #667788;
+        margin: 12px 0 22px;
+    }
 
-        button {
-            width: 100%;
-            padding: 13px;
-            margin-top: 15px;
-            background: #087e8b;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+    input {
+        width: 100%;
+        padding: 13px;
+        margin: 10px 0;
+        border: 1px solid #ccd5df;
+        border-radius: 7px;
+    }
 
-        .error {
-            color: #d62828;
-        }
-    </style>
-</head>
+    button {
+        width: 100%;
+        padding: 13px;
+        margin-top: 15px;
+        background: #087e8b;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-weight: bold;
+        cursor: pointer;
+    }
 
-<body>
+    .error {
+        color: #d62828;
+    }
+</style>
+```
 
-    <div class="setup-box">
+\</head>
 
-        <h1>CampusPulse</h1>
-        <p>Create Administrator Account</p>
+\<body>
 
-        <form method="POST" action="/admin_setup">
+```
+<div class="setup-box">
 
-            <input type="text"
-                   name="username"
-                   placeholder="Create Username"
-                   required>
+    <h1>CampusPulse</h1>
+    <p>Create Administrator Account</p>
 
-            <input type="password"
-                   name="password"
-                   placeholder="Create Password"
-                   minlength="8"
-                   required>
+    <form method="POST" action="/admin_setup">
 
-            <input type="password"
-                   name="confirm_password"
-                   placeholder="Confirm Password"
-                   minlength="8"
-                   required>
+        <input type="password"
+               name="setup_token"
+               placeholder="Admin Setup Token"
+               required>
 
-            <button type="submit">Create Admin Account</button>
+        <input type="text"
+               name="username"
+               placeholder="Create Username"
+               required>
 
-        </form>
+        <input type="password"
+               name="password"
+               placeholder="Create Password"
+               minlength="8"
+               required>
 
-        {% if error %}
-            <p class="error">{{ error }}</p>
-        {% endif %}
+        <input type="password"
+               name="confirm_password"
+               placeholder="Confirm Password"
+               minlength="8"
+               required>
 
-    </div>
+        <button type="submit">Create Admin Account</button>
 
-</body>
-</html>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+</div>
+```
+
+\</body>
+\</html>

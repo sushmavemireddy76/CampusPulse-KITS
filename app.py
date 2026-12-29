@@ -6,24 +6,78 @@ from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY")
+def get_db_connection():
+    database_url = os.environ.get("DATABASE_URL")
+
+    if database_url:
+        import psycopg2
+        return psycopg2.connect(database_url)
+
+    return sqlite3.connect("campuspulse.db")
 def create_admin_table():
 
-    conn = sqlite3.connect("campuspulse.db")
+    conn = get_db_connection()
     cursor = conn.cursor()
 
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS admin_users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT UNIQUE NOT NULL,
-            password TEXT NOT NULL
-        )
-    """)
+    if os.environ.get("DATABASE_URL"):
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS admin_users (
+                id SERIAL PRIMARY KEY,
+                username TEXT UNIQUE NOT NULL,
+                password TEXT NOT NULL
+            )
+        """)
+    else:
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS admin_users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT UNIQUE NOT NULL,
+                password TEXT NOT NULL
+            )
+        """)
 
     conn.commit()
+    cursor.close()
     conn.close()
 
+def create_complaints_table():
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    if os.environ.get("DATABASE_URL"):
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS complaints (
+                id SERIAL PRIMARY KEY,
+                student_name TEXT,
+                student_id TEXT,
+                category TEXT,
+                description TEXT,
+                photo TEXT,
+                status TEXT DEFAULT 'Pending',
+                priority TEXT DEFAULT 'Medium'
+            )
+        """)
+    else:
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS complaints (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                student_name TEXT,
+                student_id TEXT,
+                category TEXT,
+                description TEXT,
+                photo TEXT,
+                status TEXT DEFAULT 'Pending',
+                priority TEXT DEFAULT 'Medium'
+            )
+        """)
+
+    conn.commit()
+    cursor.close()
+    conn.close()
 
 create_admin_table()
+create_complaints_table()
 app.config["UPLOAD_FOLDER"] = "static/uploads"
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
@@ -38,7 +92,7 @@ def home():
 @app.route("/home")
 def dashboard():
 
-    conn = sqlite3.connect("campuspulse.db")
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute("SELECT COUNT(*) FROM complaints")
@@ -70,11 +124,13 @@ def admin_login():
         username = request.form.get("username")
         password = request.form.get("password")
 
-        conn = sqlite3.connect("campuspulse.db")
+        conn = get_db_connection()
         cursor = conn.cursor()
 
+        placeholder = "%s" if os.environ.get("DATABASE_URL") else "?"
+
         cursor.execute(
-            "SELECT password FROM admin_users WHERE username = ?",
+            f"SELECT password FROM admin_users WHERE username = {placeholder}",
             (username,)
         )
 
@@ -111,23 +167,40 @@ def admin_login():
 @app.route("/admin_setup", methods=["GET", "POST"])
 def admin_setup():
 
-    conn = sqlite3.connect("campuspulse.db")
+    setup_token = os.environ.get("ADMIN_SETUP_TOKEN")
+
+    if not setup_token:
+        return "Admin setup is disabled.", 403
+
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute("SELECT COUNT(*) FROM admin_users")
     admin_count = cursor.fetchone()[0]
 
     if admin_count > 0:
+        cursor.close()
         conn.close()
         return redirect("/admin_login")
 
     if request.method == "POST":
+
+        entered_token = request.form.get("setup_token")
+
+        if entered_token != setup_token:
+            cursor.close()
+            conn.close()
+            return render_template(
+                "admin_setup.html",
+                error="Invalid setup token"
+            )
 
         username = request.form.get("username")
         password = request.form.get("password")
         confirm_password = request.form.get("confirm_password")
 
         if password != confirm_password:
+            cursor.close()
             conn.close()
             return render_template(
                 "admin_setup.html",
@@ -136,26 +209,40 @@ def admin_setup():
 
         hashed_password = generate_password_hash(password)
 
+        placeholder = "%s" if os.environ.get("DATABASE_URL") else "?"
+
         cursor.execute(
-            "INSERT INTO admin_users (username, password) VALUES (?, ?)",
+            f"INSERT INTO admin_users (username, password) VALUES ({placeholder}, {placeholder})",
             (username, hashed_password)
         )
 
         conn.commit()
+        cursor.close()
         conn.close()
 
         return redirect("/admin_login")
 
+    cursor.close()
     conn.close()
+
     return render_template("admin_setup.html")
 @app.route("/admin")
 def admin():
        if not session.get("admin_logged_in"):
         return redirect("/admin_login") 
-       conn = sqlite3.connect("campuspulse.db")
+       conn = get_db_connection()
        cursor = conn.cursor()
-       cursor.execute("PRAGMA table_info(complaints)")
-       columns = [column[1] for column in cursor.fetchall()]
+
+       if os.environ.get("DATABASE_URL"):
+            cursor.execute("""
+                SELECT column_name
+                FROM information_schema.columns
+                WHERE table_name = 'complaints'
+            """)
+            columns = [column[0] for column in cursor.fetchall()]
+       else:
+            cursor.execute("PRAGMA table_info(complaints)")
+            columns = [column[1] for column in cursor.fetchall()]
 
        if "photo" not in columns:
             cursor.execute("ALTER TABLE complaints ADD COLUMN photo TEXT")
@@ -204,28 +291,52 @@ def report():
         category = request.form.get("category")
         description = request.form.get("description")
 
-        # Student ID validation
         import re
 
         if not re.fullmatch(r"[0-9]{2}QU[A-Z0-9]{6}", student_id):
-         return "Invalid KITS Student ID. Please check your ID."
+            return "Invalid KITS Student ID. Please check your ID."
 
-        conn = sqlite3.connect("campuspulse.db")
+        conn = get_db_connection()
         cursor = conn.cursor()
 
-        cursor.execute("""
-            CREATE TABLE IF NOT EXISTS complaints (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                student_name TEXT,
-                student_id TEXT,
-                category TEXT,
-                description TEXT,
-                photo TEXT,
-                status TEXT DEFAULT 'Pending'
-            )
-        """)
-        cursor.execute("PRAGMA table_info(complaints)")
-        columns = [column[1] for column in cursor.fetchall()]
+        # Create complaints table
+        if os.environ.get("DATABASE_URL"):
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS complaints (
+                    id SERIAL PRIMARY KEY,
+                    student_name TEXT,
+                    student_id TEXT,
+                    category TEXT,
+                    description TEXT,
+                    photo TEXT,
+                    status TEXT DEFAULT 'Pending',
+                    priority TEXT DEFAULT 'Medium'
+                )
+            """)
+
+            cursor.execute("""
+                SELECT column_name
+                FROM information_schema.columns
+                WHERE table_name = 'complaints'
+            """)
+            columns = [column[0] for column in cursor.fetchall()]
+
+        else:
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS complaints (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    student_name TEXT,
+                    student_id TEXT,
+                    category TEXT,
+                    description TEXT,
+                    photo TEXT,
+                    status TEXT DEFAULT 'Pending',
+                    priority TEXT DEFAULT 'Medium'
+                )
+            """)
+
+            cursor.execute("PRAGMA table_info(complaints)")
+            columns = [column[1] for column in cursor.fetchall()]
 
         if "photo" not in columns:
             cursor.execute("ALTER TABLE complaints ADD COLUMN photo TEXT")
@@ -236,60 +347,70 @@ def report():
                 ADD COLUMN priority TEXT DEFAULT 'Medium'
             """)
 
-        # Update existing database safely
-    cursor.execute("PRAGMA table_info(complaints)")
-    columns = [column[1] for column in cursor.fetchall()]
-
-    if "photo" not in columns:
-            cursor.execute("ALTER TABLE complaints ADD COLUMN photo TEXT")
-
         # Photo upload
-    photo = request.files.get("issue_photo")
-    photo_filename = None
+        photo = request.files.get("issue_photo")
+        photo_filename = None
 
-    if photo and photo.filename:
-
+        if photo and photo.filename:
             extension = photo.filename.rsplit(".", 1)[-1].lower()
 
-    if extension not in ALLOWED_EXTENSIONS:
-        conn.close()
-        return "Only PNG, JPG, JPEG and WEBP images are allowed."
+            if extension not in ALLOWED_EXTENSIONS:
+                conn.close()
+                return "Only PNG, JPG, JPEG and WEBP images are allowed."
 
-    photo_filename = str(uuid.uuid4()) + "." + extension
+            photo_filename = str(uuid.uuid4()) + "." + extension
 
-    photo.save(
+            photo.save(
                 os.path.join(
                     app.config["UPLOAD_FOLDER"],
                     photo_filename
                 )
             )
 
-    cursor.execute("""
-            INSERT INTO complaints
-            (student_name, student_id, category, description, photo)
-            VALUES (?, ?, ?, ?, ?)
-        """, (
-            student_name,
-            student_id,
-            category,
-            description,
-            photo_filename
-        ))
+        # Insert complaint
+        if os.environ.get("DATABASE_URL"):
+            cursor.execute("""
+                INSERT INTO complaints
+                (student_name, student_id, category, description, photo)
+                VALUES (%s, %s, %s, %s, %s)
+                RETURNING id
+            """, (
+                student_name,
+                student_id,
+                category,
+                description,
+                photo_filename
+            ))
 
-    complaint_id = cursor.lastrowid
+            complaint_id = cursor.fetchone()[0]
 
-    conn.commit()
-    conn.close()
+        else:
+            cursor.execute("""
+                INSERT INTO complaints
+                (student_name, student_id, category, description, photo)
+                VALUES (?, ?, ?, ?, ?)
+            """, (
+                student_name,
+                student_id,
+                category,
+                description,
+                photo_filename
+            ))
 
-    return render_template(
+            complaint_id = cursor.lastrowid
+
+        conn.commit()
+        conn.close()
+
+        return render_template(
             "success.html",
             complaint_id=complaint_id
-        )    
+        )
 
     return render_template(
-    "report.html",
-    selected_category=request.args.get("category", "")
-)
+        "report.html",
+        selected_category=request.args.get("category", "")
+    )
 @app.route("/complaints/<status>")
 def complaints_by_status(status):
 
@@ -303,7 +424,7 @@ def complaints_by_status(status):
     if status not in allowed_statuses:
         return "Invalid complaint category", 404
 
-    conn = sqlite3.connect("campuspulse.db")
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     if status == "all":
@@ -313,12 +434,14 @@ def complaints_by_status(status):
             ORDER BY id DESC
         """)
     else:
-        cursor.execute("""
-            SELECT id, category, status
-            FROM complaints
-            WHERE status = ?
-            ORDER BY id DESC
-        """, (allowed_statuses[status],))
+        placeholder = "%s" if os.environ.get("DATABASE_URL") else "?"
+
+        cursor.execute(f"""
+    SELECT id, category, status
+    FROM complaints
+    WHERE status = {placeholder}
+    ORDER BY id DESC
+""", (allowed_statuses[status],))
 
     complaints = cursor.fetchall()
     conn.close()
@@ -350,7 +473,7 @@ def service_details(service_name):
 @app.route("/updates")
 def updates():
 
-    conn = sqlite3.connect("campuspulse.db")
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -376,13 +499,15 @@ def track_complaint():
         complaint_id = request.form.get("complaint_id")
         student_id = request.form.get("student_id", "").upper()
 
-        conn = sqlite3.connect("campuspulse.db")
+        conn = get_db_connection()
         cursor = conn.cursor()
 
-        cursor.execute("""
+        placeholder = "%s" if os.environ.get("DATABASE_URL") else "?"
+
+        cursor.execute(f"""
             SELECT id, category, description, status
             FROM complaints
-            WHERE id = ? AND student_id = ?
+            WHERE id = {placeholder} AND student_id = {placeholder}
         """, (complaint_id, student_id))
 
         complaint = cursor.fetchone()
@@ -416,11 +541,13 @@ def update_status(complaint_id):
     if new_status not in ["Pending", "In Progress", "Resolved"]:
         return "Invalid Status", 400
 
-    conn = sqlite3.connect("campuspulse.db")
+    conn = get_db_connection()
     cursor = conn.cursor()
 
+    placeholder = "%s" if os.environ.get("DATABASE_URL") else "?"
+
     cursor.execute(
-        "UPDATE complaints SET status = ? WHERE id = ?",
+        f"UPDATE complaints SET status = {placeholder} WHERE id = {placeholder}",
         (new_status, complaint_id)
     )
 
@@ -437,11 +564,13 @@ def update_priority(complaint_id):
     if new_priority not in ["High", "Medium", "Low"]:
         return "Invalid Priority", 400
 
-    conn = sqlite3.connect("campuspulse.db")
+    conn = get_db_connection()
     cursor = conn.cursor()
 
+    placeholder = "%s" if os.environ.get("DATABASE_URL") else "?"
+
     cursor.execute(
-        "UPDATE complaints SET priority = ? WHERE id = ?",
+        f"UPDATE complaints SET priority = {placeholder} WHERE id = {placeholder}",
         (new_priority, complaint_id)
     )
 
