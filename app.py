@@ -555,7 +555,10 @@ def update_status(complaint_id):
     )
 
     conn.commit()
+    cursor.close()
     conn.close()
+
+    return redirect("/admin")
 @app.route("/update_priority/<int:complaint_id>", methods=["POST"])
 def update_priority(complaint_id):
 
